@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+asyncpg
+mysqlclient
+langgraph
+langchain-anthropic
+pgvector
+redis>=5.0.0
+pydantic-settings
+python-dotenv
+httpx

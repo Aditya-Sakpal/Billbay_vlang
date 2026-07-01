@@ -1,0 +1,341 @@
+# corbi schema — 113 tables / 2078 columns (scoped to report working-set)
+# format: TABLE (rows~N, used_by R reports): col TYPE[ PK][ NULL], ...
+
+## bbz_items (rows~6,726, used_by 13)
+  item_id double, item_name text, category text, item_type text, weight double, alc_vol double, sale_ok text, purchase_ok text, date_created text, hs_code double, active text, duty_paid_cost double, duty_free_cost double, item_label text, coo text, allocated double, agency double, fine_wine double, odd_end double, no_ro double, list_price double, landed_cost double, po_price double, df_cost double, dp_cost double, expiry_date double, lp double, rpc text, sap_main_cost double, item_group text, vintage text, alcohol double, volume double, maturity text, wine_type text, region text, appellation text, LW315 double, MAIN double, ONHAND double, fcast_in double, fcast_out double, available double, pack_size text, datestamp text
+
+## bbz_pay (rows~5,037, used_by 11)
+  partner_id double, customer text, credit_term double, avg_pay_term double, avg_sales double, avg_pay_term_3 double, avg_sales_3 double, avg_pay_term_m1 double, avg_sales_m1 double, avg_pay_term_m2 double, avg_sales_m2 double, avg_pay_term_m3 double, avg_sales_m3 double, avg_pay_term_m4 double, avg_sales_m4 double, avg_pay_term_m5 double, avg_sales_m5 double, avg_pay_term_m6 double, avg_sales_m6 double, credit_limit double, account_balance double, user_id double, salesperson text, cust_group text, temp_limit double, max_aging text, aging_allowed double, avg_paid_3 double, revised_cl double, delta_cl double, paid_now double
+
+## fin_customers (rows~22,845, used_by 9)
+  id double, date text, month double, year double, created_by text, user_id double, salesperson text, parent text, name text, ref text, type text, commercial_partner_id double, active text, is_company text, cust_group text, account_balance double, credit_limit double, email text, phone text, mobile text, fax text, street text, street2 text, city text, zip text, sale_warn text, sale_warn_msg text, auto_soa text, auto_soa_log_date text, country text, account_status text, orphan double, conversion_date text, custom_trust text, note text, credit_term text, credit_days double, so_bal double, datestamp text, key_account double, open_days double, max_aging double, credit_used double, ytd_sales double, Customer text, status text
+
+## rpt_current_stock (rows~2,923, used_by 9)
+  item text, list_price double, cost double, po_price double, category text, agency double, fine_wine double, odd_end double, no_ro double, LW315 double, MAIN double, ONHAND double, fcast_in double, fcast_out double, available double, LWQ double, MTD double, MTH1 double, MTH2 double, MTH3 double, SUM3 double, SUM6 double, SUM12 double, MTH13 double, SUM1315 double, rate double, ohp double, par_stock double, lead_time double, rider double, In Stock_tt text, m0 double, y0 double, m1 double, y1 double, m2 double, y2 double, m3 double, y3 double, PO_bg text, PO_fg text, row_bg text, row_order double, local double, direct double, direct_sgd_agg double, po_landed double
+
+## bbz_customers (rows~22,674, used_by 6)
+  id double, date text, month double, year double, created_by text, user_id double, salesperson text, parent text, name text, ref text, type text, commercial_partner_id double, active text, is_company text, cust_group text, account_balance double, credit_limit double, email text, phone text, mobile text, fax text, street text, street2 text, city text, zip text, sale_warn text, sale_warn_msg text, auto_soa text, auto_soa_log_date text, country text, account_status text, orphan double, conversion_date text, custom_trust text, note text, credit_term text, credit_days double, so_bal double, datestamp text
+
+## erp_so (rows~49,373, used_by 6)
+  id varchar(30) PK, order_id bigint(20), date_order varchar(50), so_ref varchar(50), partner_id int(11), customer varchar(80), state varchar(50), cashier varchar(100), employee_id int(8), user_id int(8), team_id int(2), item_id int(11), product_name varchar(200), product_description varchar(200), qty double, price_subtotal double, price_subtotal_incl double, discount double, amount_total double, amount_tax double, amount_paid double, amount_tip double, tax_id int(4) unsigned, payment_term_id int(2), status varchar(10), reason varchar(20), note text, warehouse_id int(2), client_order_ref varchar(50), sales_type varchar(50), street varchar(100), street2 varchar(100), city varchar(50), zip varchar(10), terms int(1), blocked varchar(1), processed varchar(1), processed_time varchar(100), datestamp timestamp, in_odoo varchar(1), in_error varchar(1)
+
+## bbq_invoice_lines (rows~482,571, used_by 5)
+  partner_id double, product_id double, invoice text, customer text, item text, unit_price double, quantity double, sale_price double, month double, year double, warehouse text, salesperson text, user_id double, item_label text, category text, agency double, fine_wine double, cust_group text
+
+## bbx_taxlines (rows~851,064, used_by 5)
+  invoice text, company text, invoice_line_id double, tax_id double, partner text, invoice_date text, state text, currency_id double, untaxed_line_amount double, description text, tax_code text, amount double, tax_type text, tax_amount double, month double, year double, datestamp text, tax_adjust double
+
+## bbz_pickings (rows~2,662, used_by 5)
+  item_id double, Item text, Qty double, SO text, SalesType text, SO Date text, Customer text, DO Number text, DO Status text, Salesperson text, invoice_status text, so_status text, AutoCut text
+
+## bbz_sa_items (rows~1,343,080, used_by 5)
+  sa_id text, partner_id text, item_id text, item_name text, Item text, item_type text, category text, customer text, user_id double, salesperson text, cust_group text, credit_term text, credit_limit double, account_balance double, Jan double, Feb double, Mar double, Apr double, May double, Jun double, Jul double, Aug double, Sep double, Oct double, Nov double, Dec double, Total double, year bigint(20), type text, datestamp text
+
+## bbz_sal_items_qty (rows~8,830, used_by 5)
+  Item text, Type text, Year double, Jan double, Feb double, Mar double, Apr double, May double, Jun double, Jul double, Aug double, Sep double, Oct double, Nov double, Dec double, Total double
+
+## bbz_stock_lots_all (rows~5,909, used_by 5)
+  ID double, location_id double, Item text, Lot text, Permit text, Location text, Qty double, Cost double, Value double, Move Date text, Time Stamp text, Warehouse text, item_label text, category text, pack_size text
+
+## bbz_unit_costs (rows~430, used_by 5)
+  ID double, Item text, DP Benchmark double, DF Benchmark double, Max. Cost double, Min. Cost double, Variance double, Warehouse text
+
+## rpt_sales_margins (rows~208,220, used_by 5)
+  ID text, Customer text, Type text, category text, Year double, Jan text, Feb text, Mar text, Apr text, May text, Jun text, Jul text, Aug text, Sep text, Oct text, Nov text, Dec text, Total text, salesperson text, user_id double
+
+## sku_performance (rows~2,930, used_by 5)
+  Category text, Item text, agency double, fine_wine double, SUM1315 double, SUM3 double, P1 double, P1_delta double, MTH13 double, MTH1 double, P2 double, P2_delta double
+
+## bbx_landed_costs (rows~140,250, used_by 4)
+  ref text, lc_type text, item text, item_id bigint(20), lc double, qty bigint(20), added_unit_cost double, datestamp text
+
+## bbz_barcodes (rows~3,527, used_by 4)
+  item_id double, item_name text, item_label text, category text, active text, barcode double, datestamp text
+
+## bbz_compliance (rows~0, used_by 4)
+  partner_id double, customer text, Total double, Jan double, Feb double, Mar double, Apr double, May double, Jun double, Jul double, Aug double, Sep double, Oct double, Nov double, Dec double, salesperson text, user_id double
+
+## bbz_current_stock (rows~2,894, used_by 4)
+  item text, list_price double, cost double, po_price double, category text, agency double, fine_wine double, odd_end double, no_ro double, LW315 double, MAIN double, ONHAND double, fcast_in double, fcast_out double, available double, LWQ double, MTD double, MTH1 double, MTH2 double, MTH3 double, SUM3 double, SUM6 double, SUM12 double, MTH13 double, SUM1315 double, rate double, ohp double, par_stock double, lead_time double, rider double, In Stock_tt text, m0 double, y0 double, m1 double, y1 double, m2 double, y2 double, m3 double, y3 double
+
+## bbz_revenue (rows~28, used_by 4)
+  Year double, Department text, Jan text, Feb text, Mar text, Apr text, May text, Jun text, Jul text, Aug text, Sep text, Oct text, Nov text, Dec text, Total text, datestamp text, row_bg text
+
+## bbz_stock_ro (rows~238, used_by 4)
+  item text, RSP double, cost double, po_price double, LWQ double, MTD double, MTH1 double, MTH2 double, MTH3 double, SUM3 double, SUM6 double, SUM12 double, ONHAND double, ohp double, rop double, moq double, on_order double, mths_ordered double, ETA text
+
+## bbz_user_log (rows~149,245, used_by 4)
+  id int(11) unsigned PK, login_id varchar(100), password varchar(100), user_name varchar(100), full_name varchar(100), ip varchar(20), log_time timestamp
+
+## rmp_orders (rows~3,916, used_by 4)
+  cust_id bigint(20), id double, order_date text, order_number text, bill_name text, ship_name text, amount_subtotal double, amount_freight double, amount_delivery double, ship_duty double, ship_tax double, amount_total double, payment_method text, delivery_address text, ship_contact text, ship_self text, delivery_comments text, email text
+
+## rpt_revenue (rows~28, used_by 4)
+  Year double, Department text, Jan text, Feb text, Mar text, Apr text, May text, Jun text, Jul text, Aug text, Sep text, Oct text, Nov text, Dec text, Total text, datestamp text, row_bg text
+
+## bbm_payments (rows~93,340, used_by 3)
+  date text, payment_date text, inv_date text, name text, cust_group text, acct_status text, due_date text, payment_term_id bigint(20), pay_term text, payment_delta bigint(20), payment_id bigint(20), invoice_id bigint(20), user_id bigint(20), payment_name text, number text, partner text, payment_mode_id bigint(20), payment_memo text, move_name text, pay_curr text, pay_amount double, inv_curr text, inv_amount double, partner_type text, payment_type text, datestamp text
+
+## bbz_collections (rows~141,541, used_by 3)
+  invoice text, product_id double, partner_id double, customer text, sales_type text, item text, sale_price double, cogs_amt double, quantity double, invoice_date text, payment_date text, pay_days double, month double, year double, user_id double, salesperson text, warehouse text, cust_group text, credit_term text, credit_days double, account_status text, gp double, within_term text, acct_status text, psp double, profit_share double, cr_note double, marcomm double, anp double, sample double, donation double, credit_card double, max_gp double, agency double, category text, mwcc text, agency_addon double, mwcc_ps double
+
+## bbz_credit_notes (rows~23,131, used_by 3)
+  Invoice text, CN text, Remarks text, Item text, Warehouse text, Qty<BR>Invoiced double, Qty<BR>CN double, PS double, cn_deduction double, Month double, Year double, Salesperson text, user_id double, sponsorship text
+
+## bbz_ps (rows~413, used_by 3)
+  year double, month double, user_id double, team text, salesperson text, gross_sales double, collections_all double, collections_conv double, within_term double, gross_profit double, profit_share double, credit_note double, marcomm double, AnP double, sponsorship double, credit_card double, donation double, ServiceCN double, odds_ends double, ag_spirit double, water double, sale_trade double, new_accounts double, min_accounts double, gross_ps double, entertainment double, agency_addon double, pcnt_agency_wine double, pcnt_agency_spirit double, rm_leads double, datestamp text, cs_storage double, ag_addon_flag double, teamsort double, row_bg text
+
+## bbz_ps_lines (rows~2,710, used_by 3)
+  month double, year double, user_id double, salesperson text, partner_id double, partner_name text, origin text, sales_type text, invoice text, payment_ref text, invoice_date text, payment_date text, inv_amount double, payterms double, payment_delta double, ps_eligible double, gross_profit double, profit_share double
+
+## bbz_so (rows~122,200, used_by 3)
+  so varchar(20), partner_id double, invoice varchar(30), user_id double, sales_type text, date_order text, customer varchar(60), invoice_status text, so_state text, amount_untaxed double, amount_total double, warehouse_id double, so_margin double, month double, year double, status text, state text, salesperson text, credit_note text, amount_cn double, gp double, so_sales double, agency_wine double, agency_spirit double, odd_end double, water double, om_wine double, om_spirit double, cust_group text, account_status text, mwcc text
+
+## bbz_soa (rows~4,954, used_by 3)
+  ID double, Partner text, invoice_id double, doc_date text, Document Reference text, Comments text, currency text, Doc Amount double, Paid Amount double, Balance Due double, user_id double
+
+## bbz_stock_lots (rows~5,978, used_by 3)
+  location_id double, ID double, Item text, Lot text, Permit text, Location text, Qty double, Cost double, Value double, Move Date text, Time Stamp text, Warehouse text
+
+## cso_item_prices (rows~6,627, used_by 3)
+  item_id bigint(20), item_name text, display_name text, hide_cso text, hide_ui text, seq bigint(20), offer_price bigint(20), volume_discount text, on_offer text, offer_text text
+
+## rmp_order_lines (rows~1,000, used_by 3)
+  order_id double, user_id double, item_id text, cocd double, display_name text, vintage text, qty double, unit_price double, w_gst double, price_line_total double, format text, item_name text, email text, order_number text, bill_name text, amount_total double, fx_price double, fx_curr text, fx_rate double
+
+## bbc_parstock (rows~24, used_by 2)
+  coo text, country text, min_stock double, par_stock bigint(20), lead_time double, max_stock bigint(20), datestamp text
+
+## bbm_openpo (rows~744, used_by 2)
+  date text, po text, partner_ref text, vendor_id double, vendor text, country text, order_date text, delivery_date text, line_id double, item_id double, item_name text, curr text, unit_price double, order_qty double, recv_qty double, price_subtotal double, price_tax double, price_total double, po_status text, invoice_status text, name text, datestamp text, local_sgd double, direct_sgd double, rate double, po_sgd double, item_label text
+
+## bbt_invoices (rows~376,980, used_by 2)
+  id double, partner_id double, origin text, sales_type text, mwcc text, invoice text, invoice_type text, state text, invoice_date text, user_id double, salesperson text, unit_price double, sale_price_doc double, sale_price double, customer text, account_id double, revenue_type text, product_id double, item text, rsp double, quantity double, invoice_id double, warehouse text, month double, year double, commercial_partner_id double, item_label text, sap_cogs double, df_cogs double, bm_cogs double, cogs_amt double, odoo_cogs double, unit_cogs double, gp double
+
+## bbx_invoice_lines (rows~479,570, used_by 2)
+  partner_id double, id double, origin text, sales_type text, invoice text, invoice_type text, state text, invoice_date text, user_id double, salesperson text, unit_price double, sale_price_doc double, sale_price double, customer text, account_id double, revenue_type text, product_id double, item text, rsp double, quantity double, invoice_id double, warehouse text, month double, year double, datestamp text, commercial_partner_id double
+
+## bbx_items_blocked (rows~425, used_by 2)
+  id bigint(20), name text, message text, sale_warning text, active text
+
+## bbx_open_invoices (rows~2,002, used_by 2)
+  number text, partner_id bigint(20), partner text, invoice_date text, due_date text, days_ageing bigint(20), payment_term_id bigint(20), payment_term text, origin text, sales_type text, user_id bigint(20), salesperson text, name text, invoice_amount double, amount_paid double, amount_due double, credit_limit double, created_by text, remarks text, days_open text, datestamp text
+
+## bbx_po (rows~15,663, used_by 2)
+  date text, po text, partner_ref text, vendor_id bigint(20), vendor text, country text, order_date text, delivery_date text, line_id bigint(20), item_id bigint(20), item_name text, curr text, unit_price double, order_qty bigint(20), recv_qty bigint(20), price_subtotal double, price_tax double, price_total double, po_status text, invoice_status text, name text, datestamp text
+
+## bbz_data_all (rows~45, used_by 2)
+  id double, Alert text, Now double, Year bigint(20), Jan double, Feb double, Mar double, Apr double, May double, Jun double, Jul double, Aug double, Sep double, Oct double, Nov double, Dec double
+
+## bbz_gp_all (rows~13, used_by 2)
+  KPI varchar(100), Jan double, Feb double, Mar double, Apr double, May double, Jun double, Jul double, Aug double, Sep double, Oct double, Nov double, Dec double, Total varchar(20), row_bg varchar(10)
+
+## bbz_gp_rm (rows~554, used_by 2)
+  user_id text, year double, month double, gsales double, gprofit double, gmargin double, salesperson text, team text
+
+## bbz_key_accounts (rows~4,779, used_by 2)
+  partner_id double, customer text, user_id double, salesperson text, Jan double, Feb double, Mar double, Apr double, May double, Jun double, Jul double, Aug double, Sep double, Oct double, Nov double, Dec double, Total double, Year bigint(20), Jan_tt text, Feb_tt text, Mar_tt text, Apr_tt text, May_tt text, Jun_tt text, Jul_tt text, Aug_tt text, Sep_tt text, Oct_tt text, Nov_tt text, Dec_tt text, key_account double
+
+## bbz_key_sku (rows~2,852, used_by 2)
+  item text, year double, Total double, Jan double, Feb double, Mar double, Apr double, May double, Jun double, Jul double, Aug double, Sep double, Oct double, Nov double, Dec double, Jan_tt text, Feb_tt text, Mar_tt text, Apr_tt text, May_tt text, Jun_tt text, Jul_tt text, Aug_tt text, Sep_tt text, Oct_tt text, Nov_tt text, Dec_tt text
+
+## bbz_openpo (rows~745, used_by 2)
+  Item text, Category text, Reference text, PO text, Ordered Date text, Ordered Qty double, ETA text, Month text, Year text
+
+## bbz_outlets (rows~3,703, used_by 2)
+  partner_id double, customer text, user_id double, salesperson text, account_status text, cust_group text, MTH15 double, MTH14 double, MTH13 double, MTH4 double, MTH3 double, MTH2 double, MTH1 double, AVG3 double, AVG3P double, P1 double, P2 double, P3 double, P4 double
+
+## bbz_profits (rows~3,148, used_by 2)
+  year double, month double, user_id double, team text, salesperson text, gross_sales double, collections_all double, collections_conv double, within_term double, gross_profit double, profit_share double, credit_note double, marcomm double, AnP double, sponsorship double, credit_card double, donation double, ServiceCN double, odds_ends double, ag_spirit double, water double, sale_trade double, new_accounts double, min_accounts double, gross_ps double, entertainment double, agency_addon double, pcnt_agency_wine double, pcnt_agency_spirit double, rm_leads double, datestamp text, cs_storage double, ag_addon_flag double
+
+## bbz_rm_perf_avg (rows~31, used_by 2)
+  user_id double, salesperson text, sales double, trade double, corp double, agency_wine double, agency_spirit double, om_wine double, om_spirit double, odd_end double, water double, gm double, gross_ps double, ps_loss double, pcnt_trade double, pcnt_corp double, pcnt_agency_wine double, pcnt_agency_spirit double, pcnt_om_wine double, pcnt_om_spirit double, pcnt_odd_end double, pcnt_water double, pcnt_gm double, pcnt_ps_loss double
+
+## bbz_sales_perf (rows~99, used_by 2)
+  user_id double, salesperson text, Jan double, Feb double, Mar double, Apr double, May double, Jun double, Jul double, Aug double, Sep double, Oct double, Nov double, Dec double, Total double, Year bigint(20)
+
+## bbz_sales_quota (rows~765, used_by 2)
+  user_id double, so_invoiced double, so_uninvoiced double, so_total double, month bigint(20), year bigint(20)
+
+## bbz_stock_adjust (rows~41, used_by 2)
+  product_id double, dp_in double, dp_out double, item_name text, rsp double, df_cost double, dp_cost double, dp_net double, dp_value double
+
+## chk_pos_rm (rows~51,391, used_by 2)
+  so text, rm bigint(20), rm_pos bigint(20), partner_id bigint(20), date_order text, customer text, rm_name_pos text, rm_name_odoo text, cashier text
+
+## cso_item_attr (rows~6,637, used_by 2)
+  item_id bigint(20), item_name text, item_group text, wine_type text, vintage text, ratings text, points text, maturity text, region text, country text, appellation text, alc_vol text, format text, producer text, varietal text
+
+## htb_pos_invoices (rows~28,746, used_by 2)
+  employee_id bigint(20), ref text, product_id bigint(20), partner_id bigint(20), name text, order_id bigint(20), date_order text, state text, cashier text, amount_total double, amount_tax double, amount_paid double, tip_amount double, parent_state text, line_id bigint(20), price_unit double, qty double, price_subtotal double, price_subtotal_incl double, discount double, full_product_name text, open_item_des text, create_uid bigint(20), create_date text, write_date text, partner_name text, display_name text, last_name text, street text, email text, phone text, is_company tinyint(4), product_name text, item_id text, salesperson_id double, login text, user_id double, note text
+
+## htb_pos_orders (rows~18,358, used_by 2)
+  employee_id bigint(20), ref text, product_id bigint(20), partner_id bigint(20), order_id bigint(20), date_order text, name text, state text, cashier text, amount_total double, amount_tax double, amount_paid double, tip_amount double, line_id bigint(20), price_unit double, qty double, price_subtotal double, price_subtotal_incl double, discount double, full_product_name text, open_item_des text, create_uid bigint(20), create_date text, write_date text, product_price_unit double, partner_name text, display_name text, last_name text, street text, email text, phone text, is_company tinyint(4), product_name text, item_id text, salesperson_id double, login text, user_id double, note text
+
+## lvex_item_master (rows~29,548, used_by 2)
+  LWIN text, Item text, Vintage text, format text, lvex_cost double, landed_cost double, forex_rate double, base_price double, offer_price double, Category text, country text, Region text, Qty double
+
+## pos_items (rows~2,284, used_by 2)
+  item_id double, item_name text, category text, agency double, fine_wine double, MAIN double, ONHAND double, cost double, rsp double, list_price double, display_name text, web_price double, volume_discount text, mwcc_price text, img text, pos_price double
+
+## pos_rounding (rows~152, used_by 2)
+  so text, date_order text, pos_order double, invoice text, odoo_invoice double
+
+## rm_leads (rows~27,615, used_by 2)
+  id int(11) unsigned PK, first_name varchar(50), last_name varchar(50), company varchar(100), mobile varchar(100), email varchar(100), cust_type varchar(100), salesperson varchar(50), user_id int(4), active int(11), del_flag int(11), comments varchar(255), datestamp timestamp, bb_stamp timestamp
+
+## rpt_aging_summary (rows~562, used_by 2)
+  partner_id double, user_id double, Salesperson text, Customer text, Credit Limit double, Credit Term text, erp_aging double, Max. Aging double, Within Term double, Overdue double, Total Due double, note text, custom_trust text
+
+## rpt_gstlines (rows~276,212, used_by 2)
+  Company text, Year double, Month double, TaxCode text, Invoice Date text, Invoice text, Customer text, Untaxed Amount text, Tax text, Invoice Amount text, Type text
+
+## rpt_invoices (rows~156,182, used_by 2)
+  user_id double, partner_id double, month double, year double, date_invoice text, Invoice text, SO text, Customer text, sales_type text, type text, currency text, amount_untaxed double, tax double, amount_total double, due double, state text, warehouse_id double, cust_group text, commercial_partner_id double, credit_term text, salesperson text
+
+## rpt_report_log (rows~4,981, used_by 2)
+  User text, Report ID text, Report text, Accessed Date text, Accessed Time text
+
+## rpt_revenue_all (rows~32,455, used_by 2)
+  Department text, Customer text, Salesperson text, Year double, Jan text, Feb text, Mar text, Apr text, May text, Jun text, Jul text, Aug text, Sep text, Oct text, Nov text, Dec text, Total double, user_id double
+
+## rpt_revenue_all_x (rows~32,615, used_by 2)
+  Department text, Customer text, Salesperson text, Year double, Jan double, Feb double, Mar double, Apr double, May double, Jun double, Jul double, Aug double, Sep double, Oct double, Nov double, Dec double, Total double, user_id double
+
+## rpt_revenue_rmz (rows~180, used_by 2)
+  user_id double, Salesperson text, Salespax text, Year double, Jan double, Feb double, Mar double, Apr double, May double, Jun double, Jul double, Aug double, Sep double, Oct double, Nov double, Dec double, Total double, SalesTeam text, row_bg text
+
+## rpt_revenue_spax (rows~408, used_by 2)
+  Department text, Salesperson text, Year double, user_id double, Jan text, Feb text, Mar text, Apr double, May double, Jun double, Jul double, Aug double, Sep double, Oct text, Nov text, Dec text, Total text
+
+## rpt_sales_customer (rows~48,494, used_by 2)
+  ID text, Customer text, Type text, category text, Year double, Jan text, Feb text, Mar text, Apr text, May text, Jun text, Jul text, Aug text, Sep text, Oct text, Nov text, Dec text, Total text, salesperson text, user_id double
+
+## rpt_spend_all_x (rows~1,557, used_by 2)
+  ID double, Partner text, Buyer text, Year double, Jan double, Feb double, Mar double, Apr double, May double, Jun double, Jul double, Aug double, Sep double, Oct double, Nov double, Dec double, Total double, user_id double
+
+## bbc_stockrider (rows~12, used_by 1)
+  month bigint(20), stock_rider bigint(20), datestamp text
+
+## bbm_invoices_400 (rows~59,559, used_by 1)
+  partner_id double, customer text, date_invoice text, so text, invoice text, sales_type text, currency text, amount_untaxed double, state text, user_id double, salesperson text, month double, year double
+
+## bbm_po_prices (rows~2,258, used_by 1)
+  item_id double, Item text, SKU text, item_cost double, item_cost_sgd double, vendor text, po text, po_date text
+
+## bbq_pay_1 (rows~1,170, used_by 1)
+  invoice text, customer text, invoice_date text, payment_date text, pay_term double, month double, year double, salesperson text, partner_id double, user_id double, invoice_amount double, state text
+
+## bbq_pay_2 (rows~1,885, used_by 1)
+  invoice text, customer text, invoice_date text, payment_date text, pay_term double, month double, year double, salesperson text, partner_id double, user_id double, invoice_amount double, state text
+
+## bbq_pay_3 (rows~2,524, used_by 1)
+  invoice text, customer text, invoice_date text, payment_date text, pay_term double, month double, year double, salesperson text, partner_id double, user_id double, invoice_amount double, state text
+
+## bbq_pay_4 (rows~2,329, used_by 1)
+  invoice text, customer text, invoice_date text, payment_date text, pay_term double, month double, year double, salesperson text, partner_id double, user_id double, invoice_amount double, state text
+
+## bbq_pay_5 (rows~2,946, used_by 1)
+  invoice text, customer text, invoice_date text, payment_date text, pay_term double, month double, year double, salesperson text, partner_id double, user_id double, invoice_amount double, state text
+
+## bbq_pay_6 (rows~2,640, used_by 1)
+  invoice text, customer text, invoice_date text, payment_date text, pay_term double, month double, year double, salesperson text, partner_id double, user_id double, invoice_amount double, state text
+
+## bbx_bi_cr (rows~31, used_by 1)
+  No bigint(20), Report text, Issue text, Comments text, Status text, row_bg text
+
+## bbx_odoo_cr (rows~25, used_by 1)
+  Batch text, No bigint(20), Area text, Issues text, Ref text, Status text, Comments text
+
+## bbz_aging (rows~882, used_by 1)
+  partner_id double, partner text, user_id double, salesperson text, total_due double, within_credit double, d30 double, d60 double, d90 double, d120 double, dall double, others double
+
+## bbz_cc_payments (rows~630, used_by 1)
+  user_id double, salesperson text, customer text, payment_date text, payment_ref text, paid_amount double, cc_charge double, cc_fee double, month bigint(20), year bigint(20)
+
+## bbz_cso_customers (rows~669, used_by 1)
+  id double, email text, name text, mobile text, bill_addr1 text, bill_country text, bill_pin text, active text, cod_flag text, lifetime_buy double, first_buy text, last_buy text, order_cnt double
+
+## bbz_display_sql (rows~122, used_by 1)
+  id double, ref_id double, level double, rank double, group text, report_name text, sql_table_name text, base_sql text, filters text, user_id text, after_where text, sort_order text, limit_row text, menu_icon text, access_level double, active text, smart_search text, cols_right text, cols_center text, tool_tip text, tool_tip_col text, expand_collapse text, append_table text, link_status text, kpi_status text, row_num text, print_report text, email_status text, email_from text, email_to text, email_cc text, email_filter text, cols_width text, default_sql_old text
+
+## bbz_dp_costs (rows~2,850, used_by 1)
+  ID double, location_id double, Item text, Lot text, Permit text, Location text, Qty double, Cost double, Value double, Move Date text, Time Stamp text, Warehouse text, df_avg_cost double
+
+## bbz_dp_moves (rows~215, used_by 1)
+  item_id double, Item text, LW315 double, MAIN double, Par Stock<br>(52 wk avg.) double, Par Stock<br>(last 2 wk.) double, DP Pull<br>(Qty) double, DF Lots text
+
+## bbz_invoices (rows~160,187, used_by 1)
+  partner_id double, month double, year double, date_invoice text, number text, origin text, name text, user_id double, payment_term_id double, reconciled text, sales_type text, type text, account_id double, currency text, amount_untaxed double, amount_total double, due double, tax double, warehouse_id double, state text, iref text, commercial_partner_id double, cust_group text, account_status text, credit_term text, datestamp text
+
+## bbz_min_margin (rows~2,346, used_by 1)
+  product_tmp_id double, item_id double, Item text, category text, coo text, agency double, fine_wine double, list_price double, duty_free_cost double, duty_paid_cost double, cost_plus_12_5 double, rsp_less_15 double, odoo_min_price text, LW315 double, MAIN double, min_rsp_override double, odoo_current_min_price double, control_method text
+
+## bbz_new_accounts (rows~19,029, used_by 1)
+  partner_id double, user_id double, customer text, datestamp text, salesperson text, first_invoice_date text, month double, year double, cust_group text, account_status text
+
+## bbz_po (rows~15,498, used_by 1)
+  date text, po text, partner_ref text, vendor_id double, vendor text, country text, order_date text, delivery_date text, line_id double, item_id double, item_name text, curr text, unit_price double, order_qty double, recv_qty double, price_subtotal double, price_tax double, price_total double, po_status text, invoice_status text, name text, datestamp text, local_sgd double, direct_sgd double, rate double, po_sgd double, item_label text
+
+## bbz_po_price_hist (rows~5,229, used_by 1)
+  Item text, SKU text, PO text, Vendor text, po_price text, row_bg text
+
+## bbz_po_prices (rows~6,793, used_by 1)
+  item_id double, item_name text, item_label text, local_po text, local_vendor text, local_curr text, local_price double, direct_po text, direct_vendor text, direct_curr text, direct_price double, local_rate double, direct_rate double, local_po_sgd double, direct_po_sgd double, po_price double
+
+## bbz_rm_perf (rows~485, used_by 1)
+  user_id double, uid text, month double, year double, sales double, trade double, corp double, agency_wine double, agency_spirit double, om_wine double, om_spirit double, odd_end double, water double, gm double, gp double, profit_share double, gross_ps double, agency_addon double, ps_loss double, salesperson text, pcnt_trade text, pcnt_corp text, pcnt_agency_wine text, pcnt_agency_spirit text, pcnt_om_wine text, pcnt_om_spirit text, pcnt_odd_end text, pcnt_water text, pcnt_gm text
+
+## bbz_rm_targets (rows~1,272, used_by 1)
+  user_id double, team text, salesperson text, month double, year double, agency_wines double, agency_spirits double, teamsort double, row_bg text
+
+## bbz_sa_items_all (rows~520,531, used_by 1)
+  uid text, year double, sa_id text, partner_id text, item_id text, item_name text, Item text, item_type text, category text, customer text, user_id double, salesperson text, cust_group text, credit_term text, account_balance double, jan_qty double, feb_qty double, mar_qty double, apr_qty double, may_qty double, jun_qty double, jul_qty double, aug_qty double, sep_qty double, oct_qty double, nov_qty double, dec_qty double, total double, jan_sales double, feb_sales double, mar_sales double, apr_sales double, may_sales double, jun_sales double, jul_sales double, aug_sales double, sep_sales double, oct_sales double, nov_sales double, dec_sales double, jan_tt text
+
+## bbz_sa_items_sales (rows~517,451, used_by 1)
+  sa_id text, partner_id text, item_id text, item_name text, Item text, item_type text, category text, customer text, user_id double, salesperson text, cust_group text, credit_term text, credit_limit double, account_balance double, Jan double, Feb double, Mar double, Apr double, May double, Jun double, Jul double, Aug double, Sep double, Oct double, Nov double, Dec double, Total double, year bigint(20), type text, datestamp text
+
+## bbz_sal_items (rows~24,048, used_by 1)
+  Item text, Type text, Year double, Jan double, Feb double, Mar double, Apr double, May double, Jun double, Jul double, Aug double, Sep double, Oct double, Nov double, Dec double, Total double
+
+## bbz_sal_items_sales (rows~8,944, used_by 1)
+  Item text, Type text, Year double, Jan double, Feb double, Mar double, Apr double, May double, Jun double, Jul double, Aug double, Sep double, Oct double, Nov double, Dec double, Total double
+
+## bbz_sales (rows~52,948, used_by 1)
+  origin text, partner_id bigint(20), customer text, cust_group text, suser_id_so bigint(20), salesperson_so text, suser_id bigint(20), salesperson text, created_by text, date text, number text, name text, list_price double, invoice_id bigint(20), move_id bigint(20), product_id bigint(20), qty bigint(20), sale_amt double, cost_of_sale double, profit double, gross_profit_percent double, unit_sell_price double, unit_cost_price double, disc double, dpcnt double, below_20 double, below_30 double, above_50 double, year text, month text, datestamp text, timestamp text
+
+## bbz_sponsorships (rows~4,415, used_by 1)
+  id double, partner_id double, origin text, sales_type text, mwcc text, invoice text, invoice_type text, state text, invoice_date text, user_id double, salesperson text, unit_price double, sale_price_doc double, sale_price double, customer text, account_id double, revenue_type text, product_id double, item text, rsp double, quantity double, invoice_id double, warehouse text, month double, year double, commercial_partner_id double, item_label text, sap_cogs double, df_cogs double, bm_cogs double, cogs_amt double, odoo_cogs double, unit_cogs double, gp double, deduction double
+
+## cso_attr_extn (rows~6,370, used_by 1)
+  item_id bigint(20), item_name text, sub_category_1 bigint(20), sub_category_2 bigint(20), wedding text, private text, festive text, congrats text, housewarm text, thankyou text, bday_anni text
+
+## cso_config (rows~38, used_by 1)
+  id double, section text, label text, value text
+
+## cso_headers (rows~945, used_by 1)
+  id double, customer_id bigint(20), coupon_code double, order_number text, order_date text, bill_name text, bill_contact1 text, amount_subtotal double, amount_delivery double, amount_discounted double, amount_total double, state text, payment_method text, ship_name text, ship_addr text, ship_contact1 text, delivery_comments text, payment_status text, ship_self text, promo_code text, line_items double, sub_total double, email text, name text, charge_amount text, charge_status text, row_bg text
+
+## cso_item_notes (rows~6,423, used_by 1)
+  item_id bigint(20), item_name text, notes text
+
+## cso_items (rows~2,251, used_by 1)
+  item_id double, item_name text, online_name text, offer_price text, on_offer text, offer_till text, item_group text, vintage text, ratings text, maturity text, wine_type text, region text, country text, appellation text, cso_active text
+
+## cso_lines (rows~3,396, used_by 1)
+  order_id bigint(20), item_id bigint(20), qty bigint(20), unit_price double, price_line_total double, item_name text, order_number text, line_total double
+
+## cso_newsletter (rows~2,095, used_by 1)
+  id double, email text
+
+## cso_orders (rows~9,320, used_by 1)
+  item_id bigint(20), customer_id bigint(20), id double, order_number text, order_date text, warehouse_id double, user_id double, amount_subtotal double, amount_delivery double, amount_discounted double, amount_total double, amount_paid double, payment_method text, self_collect text, ship_name text, ship_addr text, ship_city text, ship_pin text, ship_country text, ship_contact1 text, ship_contact2 text, bill_name text, bill_addr text, bill_city text, bill_pin text, bill_country text, bill_contact1 text, bill_contact2 text, qty bigint(20), unit_price double, nett_price double, price_line_total double, unit_price_delivery double, acct_gateway text, cust_login text, item_name text
+
+## fin_customer_ext (rows~9,196, used_by 1)
+  id double, Customer text, Salesperson text, Department text, Status text, Balance double, CreditTerm text, credit_limit double, Channel text, Group text, Segment text, Specialty text, Affiliation text, Affiliation_2 text, Outlet text, Type text, Grading text
+
+## rm_leads_summary (rows~63, used_by 1)
+  user_id bigint(20), uuid text, total double, month bigint(20), year bigint(20), trade double, export double, non_trade double, name text
+
+## rpt_invoices_oe (rows~21,432, used_by 1)
+  user_id double, Salesperson text, Customer text, Invoice text, Date text, Item text, Qty double, Unit Price text, Invoice Gross Sales text, month double, year double
